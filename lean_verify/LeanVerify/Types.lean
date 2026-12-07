@@ -1,12 +1,9 @@
+-- Grounded in narwhal-tusk-sequencer (contracts/QmoosaLaunchpadToken.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def narwhal_tusk_sequencerUnitCostWei : Nat := 100000
+def narwhal_tusk_sequencerMaxCap : Nat := 10000
+def narwhal_tusk_sequencerDecimals : Nat := 18
+inductive NarwhalTuskSequencerErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
